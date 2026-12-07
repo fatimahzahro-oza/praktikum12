@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'inventaris_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -65,7 +66,7 @@ class DashboardPage extends StatelessWidget {
                   Icons.inventory_2_outlined,
                   'Inventaris',
                   'Kelola data barang',
-                  const InventarisPage(),
+                  const BarangPage(),
                 ),
 
                 const SizedBox(height: 16),
