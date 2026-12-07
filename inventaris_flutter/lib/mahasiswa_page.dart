@@ -148,9 +148,11 @@ class _MahasiswaPageState extends State<MahasiswaPage> {
       ),
     );
 
-    for (final controller in controllers.values) {
-      controller.dispose();
-    }
+Future.delayed(const Duration(milliseconds: 500), () {
+  for (final controller in controllers.values) {
+    controller.dispose();
+  }
+});
 
     if (hasil == null) return;
 
@@ -247,6 +249,7 @@ class _MahasiswaPageState extends State<MahasiswaPage> {
                         child: DataTable(
                           columns: const [
                             DataColumn(label: Text('No')),
+                            DataColumn(label: Text('Profil')),
                             DataColumn(label: Text('NIM')),
                             DataColumn(label: Text('Nama')),
                             DataColumn(label: Text('Prodi')),
@@ -259,6 +262,26 @@ class _MahasiswaPageState extends State<MahasiswaPage> {
 
                             return DataRow(cells: [
                               DataCell(Text('${i + 1}')),
+
+DataCell(
+  ClipOval(
+    child: Image.network(
+      m['gambar_url']?.toString() ?? '',
+      webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
+      width: 45,
+      height: 45,
+      fit: BoxFit.cover,
+      errorBuilder: (context, error, stackTrace) {
+        return const Icon(
+          Icons.account_circle,
+          size: 45,
+          color: Colors.grey,
+        );
+      },
+    ),
+  ),
+),
+
                               DataCell(Text('${m['nim']}')),
                               DataCell(Text('${m['nama']}')),
                               DataCell(Text('${m['prodi']}')),
